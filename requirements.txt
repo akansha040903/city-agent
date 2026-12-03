@@ -1,0 +1,9 @@
+requests
+polars
+pyarrow
+duckdb
+streamlit
+crewai==1.15.44
+python-dotenv
+pytest
+google-genai
