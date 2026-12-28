@@ -7,7 +7,7 @@ Each section below becomes one of your 4 tools later:
   3) SODA query          -> tools: query_soda()
   4) local SQL (DuckDB)  -> tools: run_sql()
 
-Run:  python step1_explore.py
+Run:  python scripts/step1_explore.py
 """
 import os
 

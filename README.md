@@ -2,6 +2,21 @@
 
 Ask a civic question in plain English (for example, "Which boroughs had the most noise complaints in 2025?"). Two AI agents find a dataset on NYC Open Data, query it, check that the data is good enough, and answer with a chart and a short explanation. The app shows every step the agents take.
 
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/akansha040903/city-agent/blob/main/demo.ipynb)
+![Python](https://img.shields.io/badge/Python-3.12-blue) ![CrewAI](https://img.shields.io/badge/agents-CrewAI-orange) ![Streamlit](https://img.shields.io/badge/UI-Streamlit-red) ![Tests](https://img.shields.io/badge/offline%20tests-pytest-green)
+
+<!-- Screenshot: add the app screenshot here, e.g. ![App screenshot](docs/screenshot.png) -->
+
+## Results at a glance
+- **15/16 correct (94%)** on a hand-checked evaluation set of 16 civic questions ([full results](eval_results.md)).
+- **Self-correcting:** when a dataset fails the data-quality check, the agents ban it and try another (up to 3 attempts). One evaluation question needed a second attempt and still passed.
+- **Checked answers only:** an answer is rejected in code unless the validation check passes and the data covers the full period the question asks about.
+- **Runs free** on Gemini's free tier; one question takes about 6 to 15 LLM calls.
+
+**Example**
+> **Q:** Which borough had the most noise complaints in 2025?
+> **A:** In 2025, the Bronx had the most noise complaints with 278,958 complaints recorded. Brooklyn followed in second place with 200,007 complaints...
+
 ## Why this is an agent, not a pipeline
 1. **Tools, chosen by the model.** The LLM decides which of five tools to call and in what order.
 2. **A loop driven by results.** If validation fails or the dataset cannot answer the question, that dataset is banned and the agents try another one (up to 3 attempts).
@@ -33,6 +48,8 @@ flowchart TD
 | `eval.py` | Evaluation set: 16 questions with expected answers found by hand-written queries, and the agent's score. |
 | `FAILURE_LOG.md` | Failures found during testing, why they happened, and the fixes (before and after). |
 | `Dockerfile` | Packages the app. |
+| `demo.ipynb` | One-click Colab demo: installs the app and opens the website. |
+| `scripts/` | Setup checks (`check_setup.py`, `check_gemini.py`) and the first hand-written API exploration (`step1_explore.py`). |
 
 ## Tools and why
 | Tool | Why it is used |

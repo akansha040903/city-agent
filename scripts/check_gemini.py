@@ -1,6 +1,6 @@
 """
 check_gemini.py - tests Google's API directly (no CrewAI), one model at a time.
-Run from the project folder:   python check_gemini.py
+Run from the project folder:   python scripts/check_gemini.py
 It never prints your key.
 """
 import os

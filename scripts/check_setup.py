@@ -1,6 +1,6 @@
 """
 check_setup.py - finds out WHY the app is slow or failing.
-Run it from the project folder:   python check_setup.py
+Run it from the project folder:   python scripts/check_setup.py
 
 It tests three things, one at a time, with timers:
   1) is .env loaded and is a key present?
@@ -47,6 +47,7 @@ else:
     print(f"   OK in {time.time() - start:.1f}s -> {str(result['reply'])[:100]}")
 
 print("\n3) NYC Open Data")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # project root
 import tools  # noqa: E402
 
 start = time.time()
