@@ -17,6 +17,16 @@ Ask a civic question in plain English (for example, "Which boroughs had the most
 > **Q:** Which borough had the most noise complaints in 2025?
 > **A:** In 2025, the Bronx had the most noise complaints with 278,958 complaints recorded. Brooklyn followed in second place with 200,007 complaints...
 
+## Demo
+
+Question: "How did monthly noise complaints change in 2025 compared with 2024?" Answered in 1 attempt (6 steps).
+
+![Question and answer](docs/demo-question.png)
+
+![2024 vs 2025 by month](docs/demo-chart.png)
+
+![Result table](docs/demo-table.png)
+
 ## Why this is an agent, not a pipeline
 1. **Tools, chosen by the model.** The LLM decides which of five tools to call and in what order.
 2. **A loop driven by results.** If validation fails or the dataset cannot answer the question, that dataset is banned and the agents try another one (up to 3 attempts).
