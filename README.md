@@ -5,8 +5,6 @@ Ask a civic question in plain English (for example, "Which boroughs had the most
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/akansha040903/city-agent/blob/main/demo.ipynb)
 ![Python](https://img.shields.io/badge/Python-3.12-blue) ![CrewAI](https://img.shields.io/badge/agents-CrewAI-orange) ![Streamlit](https://img.shields.io/badge/UI-Streamlit-red) ![Tests](https://img.shields.io/badge/offline%20tests-pytest-green)
 
-<!-- Screenshot: add the app screenshot here, e.g. ![App screenshot](docs/screenshot.png) -->
-
 ## Results at a glance
 - **15/16 correct (94%)** on a hand-checked evaluation set of 16 civic questions ([full results](eval_results.md)).
 - **Self-correcting:** when a dataset fails the data-quality check, the agents ban it and try another (up to 3 attempts). One evaluation question needed a second attempt and still passed.
@@ -16,6 +14,15 @@ Ask a civic question in plain English (for example, "Which boroughs had the most
 **Example**
 > **Q:** Which borough had the most noise complaints in 2025?
 > **A:** In 2025, the Bronx had the most noise complaints with 278,958 complaints recorded. Brooklyn followed in second place with 200,007 complaints...
+
+## Key challenges solved
+- **The model graded its own homework.** An answer passed validation while covering only January of the year asked, because the model chose the period it checked. Fix: a check in code (`period_problem()`) that the validated dates cover the year in the question.
+- **A year of 311 data is too big to download.** Fix: count on NYC's server with SoQL `$group`, so a year of complaints arrives as a few summary rows with first and last dates for validation.
+- **A small free model skipped steps** (invented dataset ids, never loaded data). Fix: enforced in code: the finder is sent back if no data was loaded, with a fallback that runs the model's query directly.
+- **Free-tier rate limits.** Fix: pacing (6 calls a minute), waiting the time the provider asks for, and switching to a fallback model.
+- **A hidden UI bug made every tool look failed** (Streamlit cannot draw from CrewAI's threads). Fix: drawing errors are ignored and the full step trace is shown after each run.
+
+Details, with before and after: [FAILURE_LOG.md](FAILURE_LOG.md).
 
 ## Demo
 
@@ -102,6 +109,9 @@ See [FAILURE_LOG.md](FAILURE_LOG.md). Main story: an answer passed validation wh
 
 ## Data
 NYC Open Data, 311 Service Requests (`erm2-nwe9`), through the free Socrata SODA API (an app token is optional). Terms of use: https://www.nyc.gov/html/data/terms.html (data is provided as information, without warranty; agencies may update it at any time). Only counts are shown, no personal data. API keys live in `.env`, which is listed in `.gitignore` and never committed.
+
+## License
+MIT, see [LICENSE](LICENSE).
 
 ## AI coding assistant
 Code was written with the help of Claude (Anthropic), then run and tested by the author.
